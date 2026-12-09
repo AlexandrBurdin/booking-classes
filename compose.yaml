@@ -1,0 +1,22 @@
+services:
+  catalog:
+    build: .
+    command: uvicorn catalog:app --host 0.0.0.0 --port 8101
+    volumes:
+      - catalog-data:/app/data
+  booking:
+    build: .
+    command: uvicorn booking:app --host 0.0.0.0 --port 8100
+    environment:
+      CATALOG_URL: http://catalog:8101
+      TEACHER_PASSWORD: ${TEACHER_PASSWORD:-seminar-demo}
+      TUTOR_PASSWORD: ${TUTOR_PASSWORD:-lab-demo}
+    ports:
+      - "127.0.0.1:8100:8100"
+    volumes:
+      - booking-data:/app/data
+    depends_on:
+      - catalog
+volumes:
+  catalog-data:
+  booking-data:

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кампус · Бронирование</title>
+<link rel="stylesheet" href="/style.css">
+<header>
+    <b><i>К</i> Кампус</b>
+    <span>Бронирование помещений</span>
+    <button hidden id="exit">Выйти</button>
+</header>
+<main>
+    <section id="login">
+        <h1>Вход в кампус</h1>
+        <form id="credentials" class="panel">
+        <label>Логин<input name="login" required autocomplete="username"></label>
+        <label>Пароль<input type="password" name="password" required autocomplete="current-password">
+        </label><button>Войти</button></form>
+    </section>
+
+    <section id="workspace" hidden>
+        <nav>
+            <button id="sTab" aria-selected="true">Поиск помещений</button>
+            <button id="mTab" aria-selected="false">Мои брони</button>
+        </nav>
+
+        <section id="search">
+            <h1>Свободные помещения</h1>
+            <p>Выберите время занятия и размер группы. Время кампуса — МСК (UTC+3).</p>
+            <form id="filters" class="panel">
+                <label>Дата<input type="date" id="day" required></label>
+                <label>Начало<input type="time" id="from" value="10:00" required></label>
+                <label>Конец<input type="time" id="until" value="11:30" required></label>
+                <label>Участники<input id="seats" type="number" min="1" value="12" required></label>
+                <label>Тип помещения<select id="kind">
+                    <option value="">Все помещения</option>
+                    <option>Аудитория</option>
+                    <option>Лаборатория</option></select>
+                </label><button>Найти</button></form>
+                <h2 id="found">Результаты поиска</h2>
+                <div id="rooms" class="grid"></div>
+        </section>
+
+        <section id="mine" hidden>
+            <h1>Мои брони</h1><p>Занятия расположены по времени начала. Время кампуса — МСК (UTC+3).</p>
+            <div id="agenda"></div>
+        </section>
+    </section>
+
+    <p id="status" role="status"></p>
+</main>
+<dialog id="modal"><form id="reservation">
+    <h2>Бронирование</h2>
+    <p id="summary"></p>
+    <label>Название занятия<input id="title" maxlength="100" required placeholder="Например, практикум по Python"></label>
+    <p id="reason" role="alert"></p>
+    <div class="actions">
+        <button type="button" class="muted" id="back">Назад</button>
+        <button>Подтвердить</button>
+    </div></form>
+</dialog><script src="/app.js"></script>
+</html>
